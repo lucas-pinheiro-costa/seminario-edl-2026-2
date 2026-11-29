@@ -3,7 +3,7 @@ Repositório para apresentação do seminário da disciplina de Estrutura de Dad
 
 * **Grupo:** 03
 * **Integrantes:** Leonardo Teixeira Martins, Lucas Pinheiro da Costa, Wellington Gomes Coutinho, Wilson Melo de Aguiar Neto
-* **Tema abordado:** [A definir: Quicksort | MergeSort | Heapsort | Tabela Hash]
+* **Tema abordado:** **Quicksort**
 * **Data de apresentação:** 02/12/2026
 
 ## Artefatos do projeto

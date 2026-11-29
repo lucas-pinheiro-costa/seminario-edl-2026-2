@@ -1,0 +1,24 @@
+{
+  "name": "Java 11 Maven (EDL)",
+  "image": "mcr.microsoft.com/devcontainers/java:11",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.configuration.updateBuildConfiguration": "interactive"
+      },
+      "extensions": [
+        "redhat.java@1.56.0",
+        "vscjava.vscode-gradle@3.18.0",
+        "vscjava.vscode-java-debug@0.59.0",
+        "vscjava.vscode-java-dependency@0.27.6",
+        "vscjava.vscode-java-pack@0.31.1",
+        "vscjava.vscode-java-test@0.46.0",
+        "vscjava.vscode-maven@0.45.3",
+        "yzhang.markdown-all-in-one@3.6.3"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y maven && mvn clean compile",
+  "remoteUser": "vscode"
+}
