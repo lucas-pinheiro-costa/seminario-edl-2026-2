@@ -126,20 +126,20 @@ Considerando que uma máquina de juiz online executa na ordem de $10^8$ operaç�
 ### 4.2. Estratégia ótima em duas fases
 
 1. **Fase 1 — Ordenação *in-place* com Quicksort robusto ($O(n \log n)$):**
-   Ordenamos os $N$ intervalos diretamente sobre dois vetores primitivos paralelos (`long[] inicio` e `long[] fim`) — evitando até mesmo o *overhead* de alocar $200.000$ objetos no *heap* da JVM. O critério de comparação é composto:
+   Ordenamos os $N$ intervalos diretamente sobre o vetor `Intervalo[] dados` (composto pelos atributos `long inicio` e `long fim`), mantendo o código legível e movimentando apenas referências no próprio vetor sem usar coleções prontas. O critério de comparação é composto:
    * **Critério primário:** menor instante `inicio`.
    * **Critério de desempate:** menor instante `fim`.
 
 2. **Fase 2 — Varredura linear (*Sweep Line*) de fusão ($O(n)$):**
    Com os intervalos ordenados pelo início, basta manter a janela corrente `[atualInicio, atualFim]` e percorrer o vetor uma única vez do índice `1` até `N - 1`:
-   * Se `inicio[k] <= atualFim`, há sobreposição ou adjacência $\rightarrow$ atualiza-se `atualFim = Math.max(atualFim, fim[k])`.
-   * Caso contrário, registra-se a janela consolidada `[atualInicio, atualFim]`, atualizam-se os acumuladores (`tempoTotal` e `maiorJanela`) e abre-se uma nova janela a partir de `[inicio[k], fim[k]]`.
+   * Se `dados[i].inicio <= atualFim`, há sobreposição ou adjacência $\rightarrow$ atualiza-se `atualFim = Math.max(atualFim, dados[i].fim)`.
+   * Caso contrário, registra-se a janela consolidada `[atualInicio, atualFim]`, atualizam-se os acumuladores (`tempoTotal` e `maiorJanela`) e abre-se uma nova janela a partir de `[dados[i].inicio, dados[i].fim]`.
 
 <br>
 
-> ![Pare e pense](https://img.shields.io/badge/Pare%20e%20pense-F59E0B?) Por que na fusão precisamos fazer `atualFim = Math.max(atualFim, fim[k])` em vez de simplesmente `atualFim = fim[k]`?
+> ![Pare e pense](https://img.shields.io/badge/Pare%20e%20pense-F59E0B?) Por que na fusão precisamos fazer `atualFim = Math.max(atualFim, dados[i].fim)` em vez de simplesmente `atualFim = dados[i].fim`?
 >
-> **Resposta:** Porque um intervalo posterior pode estar totalmente contido dentro da janela atual — como `[16, 19]` dentro de `[15, 22]`. Atribuir `fim[k]` diretamente reduziria indevidamente o término da janela de `22` para `19`.
+> **Resposta:** Porque um intervalo posterior pode estar totalmente contido dentro da janela atual — como `[16, 19]` dentro de `[15, 22]`. Atribuir `dados[i].fim` diretamente reduziria indevidamente o término da janela de `22` para `19`.
 
 ---
 
@@ -152,7 +152,7 @@ Em competições de programação e em sistemas reais de logs, existem dois caso
 | Cenário adverso (armadilha) | O que acontece no Quicksort básico (Lomuto com pivô em `fim`) | Como a nossa solução resolve |
 | :--- | :--- | :--- |
 | **Logs já ordenados** (reprocessamento de backup em ordem cronológica ou reversa) | Degrada para $\Theta(n^2)$ e pode lançar **`StackOverflowError`** na JVM por atingir profundidade $n = 200.000$ na pilha de chamadas. | **Mediana de três** na escolha do pivô + **eliminação de recursão de cauda** (sempre chama recursão para a menor partição e continua a maior num laço `while`, limitando a pilha a $O(\log n)$) |
-| **Tempestade de alertas no mesmo instante** (milhares de registros com mesmo `L` e mesmo `R`) | No particionamento de Lomuto simples, chaves iguais acumulam de um único lado e degradam o tempo para $\Theta(n^2)$. | **Particionamento em 3 vias (*3-Way Quicksort* / *Dutch National Flag*)**, que isola todas as chaves iguais ao pivô no bloco central `[lt .. gt]` e exclui todas elas das chamadas seguintes, resolvendo vetores com tudo igual em **$O(n)$** |
+| **Tempestade de alertas no mesmo instante** (milhares de registros com mesmo `L` e mesmo `R`) | No particionamento de Lomuto simples, chaves iguais acumulam de um único lado e degradam o tempo para $\Theta(n^2)$. | **Particionamento em 3 vias (*3-Way Quicksort* / *Dutch National Flag*)**, que isola todas as chaves iguais ao pivô no bloco central `[limiteMenor .. limiteMaior]` e exclui todas elas das chamadas seguintes, resolvendo vetores com tudo igual em **$O(n)$** |
 
 ---
 
@@ -162,9 +162,9 @@ Em competições de programação e em sistemas reais de logs, existem dois caso
 
 | Etapa | Complexidade de Tempo | Espaço Auxiliar | Observação |
 | :--- | :---: | :---: | :--- |
-| Leitura da entrada (`BufferedReader`) | $O(n)$ | $O(n)$ | Dois vetores `long[n]` para `inicio` e `fim`. |
-| Ordenação (*3-Way Quicksort* + mediana de três) | $O(n \log n)$ esperado | $O(\log n)$ garantido | *In-place* nos vetores; pilha limitada pela recursão na menor partição. |
-| Fusão linear (*Sweep*) | $O(n)$ | $O(1)$ | Uma única passagem; a saída consolidada pode sobrescrever os próprios vetores ou ir direto ao `StringBuilder`. |
+| Leitura da entrada (`BufferedReader`) | $O(n)$ | $O(n)$ | Um vetor Intervalo[n] agrupando os campos `long inicio` e `long fim`. |
+| Ordenação (*3-Way Quicksort* + mediana de três) | $O(n \log n)$ esperado | $O(\log n)$ garantido | *In-place* no vetor; pilha limitada pela recursão na menor partição. |
+| Fusão linear (*Sweep*) | $O(n)$ | $O(1)$ | Uma única passagem; a saída consolidada sobrescreve o próprio vetor `dados` (método `consolidar`) antes de montar a saida no `StringBuilder`. |
 | **Total do algoritmo** | **$O(n \log n)$** | **$O(n)$** (entrada) / **$O(\log n)$** (ordenador) | Executa confortavelmente abaixo de $0{,}2\text{ s}$ para $N = 2 \cdot 10^5$. |
 
 ---

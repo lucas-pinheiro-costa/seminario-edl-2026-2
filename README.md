@@ -1,5 +1,5 @@
-# Seminário avaliativo (Etapa 2) — QuickSort
-Repositório para apresentação do seminário da disciplina de Estrutura de Dados Lineares, do curso de Tecnologia e Análise Desenvolvimento de Sistemas do IFRN - Campus Natal Central, semestre 2026.2.
+# Seminário avaliativo (Etapa 2) — Quicksort
+Repositório para apresentação do seminário da disciplina de Estrutura de Dados Lineares, do curso de Tecnologia em Análise e Desenvolvimento de Sistemas do IFRN - Campus Natal Central, semestre 2026.2.
 
 * **Grupo:** 02
 * **Integrantes:**

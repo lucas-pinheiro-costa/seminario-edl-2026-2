@@ -28,7 +28,7 @@ Ao final deste guia, você será capaz de:
 <br>
 
 > [!IMPORTANT]
-> Nenhuma rotina pronta de ordenação ou coleção do *Java Collections Framework* será utilizada no núcleo do algoritmo (`Arrays.sort`, `Collections.sort`, `ArrayList`, `LinkedList`, `Stack`). Toda a manipulação será feita diretamente sobre vetores primitivos (`int[]`) e índices, permitindo observar exatamente como os dados se movimentam na memória.
+> Nenhuma rotina pronta de ordenação ou coleção do *Java Collections Framework* será utilizada no núcleo do algoritmo (`Arrays.sort`, `Collections.sort`, `ArrayList`, `LinkedList`, `Stack`). Toda a manipulação será feita diretamente sobre vetores (`int[]` nos exemplos didáticos deste guia e `Intervalo[]` na solução da situação-problema) e índices, permitindo observar exatamente como os dados se movimentam na memória.
 
 ---
 <br><br>
