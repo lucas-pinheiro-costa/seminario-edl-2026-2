@@ -25,5 +25,7 @@ replay_pid*
 
 # Maven build output
 target/
+bin/
 
-rascunhos.md
+rascunhos/
+testes/estresse_*.txt

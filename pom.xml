@@ -7,7 +7,7 @@
     <artifactId>edl20262</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>edl20262</name>
-    <description>Projeto demonstrativo dos conceitos de estruturas de dados lineares [Tema do Seminario] em Java.</description>
+    <description>Projeto demonstrativo dos conceitos do algoritmo de ordenação QuickSort em Java.</description>
 
     <properties>
         <maven.compiler.source>11</maven.compiler.source>
