@@ -25,29 +25,25 @@ public class GeradorEstresse {
             escritor.newLine();
 
             for (int i = 0; i < n; i++) {
-                long inicio;
-                long fim;
+                int valor;
 
                 if (modo.equals("ordenado")) {
-                    // Entrada ja ordenada (pior caso para pivô fixo)
-                    inicio = i * 10L;
-                    fim = inicio + 5L;
+                    // Entrada ja ordenada (pior caso para pivo fixo)
+                    valor = i;
                 } else if (modo.equals("duplicado")) {
-                    // Muitos registros iguais (pior caso para Lomuto simples)
-                    inicio = 1000000L;
-                    fim = 1000500L;
+                    // Todos os valores iguais (pior caso para Lomuto simples)
+                    valor = 42;
                 } else {
-                    // Cenario aleatorio com sobreposicoes variadas
-                    inicio = Math.abs(gerador.nextLong()) % 10000000L;
-                    fim = inicio + 1 + gerador.nextInt(500);
+                    // Cenario aleatorio com inteiros nao negativos
+                    valor = gerador.nextInt(1000000);
                 }
 
-                escritor.write(inicio + " " + fim);
+                escritor.write(Integer.toString(valor));
                 escritor.newLine();
             }
         }
 
-        System.out.println("Arquivo gerado: " + arquivo + " (" + n + " intervalos, modo=" + modo + ")");
+        System.out.println("Arquivo gerado: " + arquivo + " (" + n + " inteiros, modo=" + modo + ")");
     }
 
     private static void validarParametros(String modo, int n) {

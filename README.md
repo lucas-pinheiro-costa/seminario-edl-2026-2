@@ -20,7 +20,7 @@ Repositório para apresentação do seminário da disciplina de Estrutura de Dad
 1. **[Guia de estudo didático](docs/guia-de-estudo.md):** Explicação teórica acessível, analogias, rastreamento passo a passo, análise de complexidade assintótica e exemplos práticos em Java.
 2. **[Situação-problema](docs/situacao-problema.md):** Descrição detalhada do desafio proposto, restrições de tempo/memória, casos de teste e justificativa da escolha estrutural.
 3. **[Código-fonte da solução em Java](src/main/java/br/com/edl20262/aplicacoes/Main.java):** Implementação manual em Java (sem uso de estruturas prontas da Collections API para o núcleo do algoritmo).
-4. **[Gerador de estresse](src/main/java/br/com/edl20262/aplicacoes/GeradorEstresse.java):** Utilitário para gerar entradas de até $200.000$ registros (aleatórias, já ordenadas e duplicadas em massa) e validar empiricamente o tempo de execução.
+4. **[Gerador de estresse](src/main/java/br/com/edl20262/aplicacoes/GeradorEstresse.java):** Utilitário para gerar entradas de até $100.000$ registros (aleatórias, já ordenadas e duplicadas em massa) e validar empiricamente o tempo de execução.
 5. **[Slides da apresentação](<apresentacao/Apresentacao do seminario_Quicksort.pdf>):** Material visual utilizado na exposição oral (também disponível via [este link](https://docs.google.com/presentation/d/13tuvBXWqEwxnAKG7XXpLlxHEhTuM0FoU/edit?usp=sharing&ouid=109500898124532857736&rtpof=true&sd=true)).
 
 <br>
@@ -74,21 +74,21 @@ Get-Content testes/entrada_01.txt | java -cp bin br.com.edl20262.aplicacoes.Main
 ```
 
 
-#### Gerar e cronometrar o teste de estresse ($N = 200.000$ já ordenado)
+#### Gerar e cronometrar o teste de estresse ($N = 100.000$ já ordenado)
 
 Gere uma entrada adversa (já ordenada ou com registros duplicados) e meça o tempo de execução:
 
 Em Git Bash / Linux / macOS:
 
 ```bash
-java -cp bin br.com.edl20262.aplicacoes.GeradorEstresse ordenado 200000 testes/estresse_ordenado.txt
+java -cp bin br.com.edl20262.aplicacoes.GeradorEstresse ordenado 100000 testes/estresse_ordenado.txt
 time java -cp bin br.com.edl20262.aplicacoes.Main < testes/estresse_ordenado.txt > /dev/null
 ```
 
 No PowerShell:
 
 ```powershell
-java -cp bin br.com.edl20262.aplicacoes.GeradorEstresse ordenado 200000 testes/estresse_ordenado.txt
+java -cp bin br.com.edl20262.aplicacoes.GeradorEstresse ordenado 100000 testes/estresse_ordenado.txt
 Measure-Command { Get-Content testes/estresse_ordenado.txt | java -cp bin br.com.edl20262.aplicacoes.Main > $null }
 ```
 

@@ -6,59 +6,31 @@ import java.util.StringTokenizer;
 
 public class Main {
 
-    private static class Intervalo {
-        long inicio;
-        long fim;
-
-        Intervalo(long inicio, long fim) {
-            this.inicio = inicio;
-            this.fim = fim;
-        }
-    }
-
     public static void main(String[] args) throws IOException {
         LeitorRapido leitor = new LeitorRapido();
-        String primeiroToken = leitor.proximoTexto();
-        if (primeiroToken == null) return;
+        String primeiro = leitor.proximoTexto();
+        if (primeiro == null) return;
 
-        int n = Integer.parseInt(primeiroToken);
+        int n = Integer.parseInt(primeiro);
         if (n <= 0) return;
 
-        Intervalo[] dados = new Intervalo[n];
+        int[] dados = new int[n];
         for (int i = 0; i < n; i++) {
-            long inicio = leitor.proximoLong();
-            long fim = leitor.proximoLong();
-            dados[i] = new Intervalo(inicio, fim);
+            dados[i] = leitor.proximoInt();
         }
-
-        // Fase 1: ordena os intervalos por inicio e desempata por fim
+        
         ordenar(dados, 0, n - 1);
 
-        // Fase 2: funde intervalos sobrepostos ou adjacentes no proprio vetor
-        int totalJanelas = consolidar(dados, n);
-
-        long tempoTotal = 0;
-        long maiorJanela = 0;
-        StringBuilder corpo = new StringBuilder();
-
-        for (int i = 0; i < totalJanelas; i++) {
-            long duracao = dados[i].fim - dados[i].inicio;
-            tempoTotal += duracao;
-            if (duracao > maiorJanela) maiorJanela = duracao;
-            corpo.append(dados[i].inicio).append(' ').append(dados[i].fim).append('\n');
-        }
-
         StringBuilder saida = new StringBuilder();
-        saida.append(totalJanelas).append(' ')
-             .append(tempoTotal).append(' ')
-             .append(maiorJanela).append('\n')
-             .append(corpo);
+        for (int i = 0; i < n; i++) {
+            saida.append(dados[i]).append('\n');
+        }
 
         System.out.print(saida);
     }
 
     // Quicksort em 3 vias com mediana de tres e pilha limitada a O(log n)
-    private static void ordenar(Intervalo[] dados, int inicio, int fim) {
+    private static void ordenar(int[] dados, int inicio, int fim) {
         while (inicio < fim) {
             int meio = inicio + (fim - inicio) / 2;
 
@@ -69,7 +41,7 @@ public class Main {
 
             // Move a mediana para o inicio para servir como pivo
             trocar(dados, inicio, meio);
-            Intervalo pivo = dados[inicio];
+            int pivo = dados[inicio];
 
             // Particiona em tres regioes: menores | iguais | maiores
             int limiteMenor = inicio;
@@ -90,7 +62,7 @@ public class Main {
                 }
             }
 
-            // Chama recursão apenas na menor partição e continua a maior no laço
+            // Chama recursao apenas na menor particao e continua a maior no laco
             int tamanhoEsquerda = limiteMenor - inicio;
             int tamanhoDireita = fim - limiteMaior;
 
@@ -104,29 +76,19 @@ public class Main {
         }
     }
 
-    private static int consolidar(Intervalo[] dados, int n) {
-        int ultimo = 0;
-        for (int i = 1; i < n; i++) {
-            if (dados[i].inicio <= dados[ultimo].fim) {
-                if (dados[i].fim > dados[ultimo].fim) {
-                    dados[ultimo].fim = dados[i].fim;
-                }
-            } else {
-                ultimo++;
-                dados[ultimo] = dados[i];
-            }
-        }
-        return ultimo + 1;
+    // Regra Beecrowd 1259: pares (crescente) antes de impares (decrescente)
+    private static int comparar(int a, int b) {
+        boolean aPar = (a % 2 == 0);
+        boolean bPar = (b % 2 == 0);
+
+        if (aPar && !bPar) return -1;
+        if (!aPar && bPar) return 1;
+        if (aPar) return Integer.compare(a, b);
+        return Integer.compare(b, a);
     }
 
-    private static int comparar(Intervalo a, Intervalo b) {
-        int resultado = Long.compare(a.inicio, b.inicio);
-        if (resultado != 0) return resultado;
-        return Long.compare(a.fim, b.fim);
-    }
-
-    private static void trocar(Intervalo[] dados, int a, int b) {
-        Intervalo aux = dados[a];
+    private static void trocar(int[] dados, int a, int b) {
+        int aux = dados[a];
         dados[a] = dados[b];
         dados[b] = aux;
     }
@@ -145,8 +107,8 @@ public class Main {
             return linhaAtual.nextToken();
         }
 
-        long proximoLong() throws IOException {
-            return Long.parseLong(proximoTexto());
+        int proximoInt() throws IOException {
+            return Integer.parseInt(proximoTexto());
         }
     }
 }
