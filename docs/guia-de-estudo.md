@@ -471,14 +471,14 @@ Mesmo sendo um algoritmo curto, pequenas imprecisões nos limites de índices ou
 
 | Conceito | Síntese |
 | :--- | :--- |
-| **Paradigma** | Divisão e Conquista (trabalho principal na etapa de dividir). |
-| **Pivô** | Elemento de referência que fica em sua posição definitiva após cada partição. |
+| **Qual o paradigma?** | Divisão e Conquista (trabalho principal na etapa de dividir). |
+| **O que é pivô?** | Elemento de referência que fica em sua posição definitiva após cada partição. |
 | **Particionamento (Lomuto)** | Varre de `inicio` até `fim - 1`, separa `<= pivo` à esquerda e coloca o pivô em `i + 1`. |
-| **Complexidade de tempo** | Melhor e médio: $\Theta(n \log n)$; Pior caso: $\Theta(n^2)$. |
-| **Complexidade de espaço** | *In-place* no vetor; pilha de recursão custa $O(\log n)$ médio e $O(n)$ no pior caso. |
+| **Qual a complexidade de tempo?** | Melhor e médio: $\Theta(n \log n)$; Pior caso: $\Theta(n^2)$. |
+| **Qual a complexidade de espaço?** | *In-place* no vetor; pilha de recursão custa $O(\log n)$ médio e $O(n)$ no pior caso. |
 | **Estabilidade** | **Não é estável** na implementação clássica. |
-| **Mitigação do pior caso** | Pivô aleatório (*Randomized Quicksort*) ou **Mediana de Três**. |
-| **Quando escolher** | Ordenação rápida em memória primária com restrição de espaço auxiliar e sem exigência de estabilidade. |
+| **Como mitigar o pior caso?** | Pivô aleatório (*Randomized Quicksort*) ou **Mediana de Três**. |
+| **Quando escolher Quicksort?** | Ordenação rápida em memória primária com restrição de espaço auxiliar e sem exigência de estabilidade. |
 
 ---
 

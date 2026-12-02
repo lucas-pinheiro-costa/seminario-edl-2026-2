@@ -21,7 +21,7 @@ Repositório para apresentação do seminário da disciplina de Estrutura de Dad
 2. **[Situação-problema](docs/situacao-problema.md):** Descrição detalhada do desafio proposto, restrições de tempo/memória, casos de teste e justificativa da escolha estrutural.
 3. **[Código-fonte da solução em Java](src/main/java/br/com/edl20262/aplicacoes/Main.java):** Implementação manual em Java (sem uso de estruturas prontas da Collections API para o núcleo do algoritmo).
 4. **[Gerador de estresse](src/main/java/br/com/edl20262/aplicacoes/GeradorEstresse.java):** Utilitário para gerar entradas de até $200.000$ registros (aleatórias, já ordenadas e duplicadas em massa) e validar empiricamente o tempo de execução.
-<!-- 5. **[Slides da apresentação](apresentacao/slides.pdf):** Material visual utilizado na exposição oral (também disponível via [importar link do Canva/Google Slides]). -->
+5. **[Slides da apresentação](<apresentacao/Apresentacao do seminario_Quicksort.pdf>):** Material visual utilizado na exposição oral (também disponível via [este link](https://docs.google.com/presentation/d/13tuvBXWqEwxnAKG7XXpLlxHEhTuM0FoU/edit?usp=sharing&ouid=109500898124532857736&rtpof=true&sd=true)).
 
 <br>
 
@@ -33,7 +33,7 @@ Repositório para apresentação do seminário da disciplina de Estrutura de Dad
 ├── .gitignore
 ├── pom.xml
 ├── apresentacao/
-│   └── slides.pdf
+│   └── Apresentacao do seminario_Quicksort.pdf
 ├── docs/
 │   ├── guia-de-estudo.md
 │   └── situacao-problema.md
